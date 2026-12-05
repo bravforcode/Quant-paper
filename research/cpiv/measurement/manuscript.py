@@ -21,7 +21,7 @@ import csv
 import json
 import statistics
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -70,6 +70,8 @@ class BenchmarkOutputs:
     seed_rows: Sequence[Mapping[str, str]]
     specification_rows: Sequence[Mapping[str, str]]
     replication_specification_rows: Sequence[Mapping[str, str]] = ()
+    #: Exploratory, not in the addendum: ``outputs/naive_baseline/naive_baseline.json``.
+    naive: Mapping[str, Any] = field(default_factory=dict)
 
     @classmethod
     def load(
@@ -86,6 +88,7 @@ class BenchmarkOutputs:
             replication_specification_rows=_read_csv(
                 sweep_dir / "specifications_replication.csv"
             ),
+            naive=_read_json(sweep_dir.parent / "naive_baseline" / "naive_baseline.json"),
         )
 
     # -- convenience accessors -------------------------------------------
@@ -505,4 +508,19 @@ def build_context(outputs: BenchmarkOutputs) -> dict[str, str]:
             f"verdict.{name}.worst_single_draw",
             pct(rule.get("worst_single_draw_absolute_change")),
         )
+
+    # -- exploratory naive baseline (not in the addendum) ------------------
+    naive_dev = outputs.naive.get("development_draw", {})
+    naive_summary = outputs.naive.get("summary", {})
+    put("naive.draws", integer(naive_summary.get("draws")))
+    for rule in ("narrowest_interval", "quote_uncertainty", "atm_long_dated"):
+        put(f"naive.dev.{rule}.mae", pp(naive_dev.get(f"mae_{rule}_pp")))
+        put(f"naive.dev.{rule}.overlap", pct(naive_dev.get(f"overlap_{rule}"), 0))
+        block = naive_summary.get(rule, {})
+        put(f"naive.{rule}.below", integer(block.get("certified_below_rule")))
+        put(f"naive.{rule}.equal", integer(block.get("certified_equal_rule")))
+        put(f"naive.{rule}.median_mae", pp(block.get("median_mae_rule_pp")))
+        put(f"naive.{rule}.median_overlap", pct(block.get("median_overlap"), 0))
+    put("naive.median_mae_certified", pp(naive_summary.get("narrowest_interval", {}).get(
+        "median_mae_certified_pp")))
     return context

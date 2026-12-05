@@ -753,8 +753,7 @@ protocol declines to certify the pairs that would have been wrong by close
 to six tenths of a percentage point on average.
 
 ### 6.4 The selection frontier
-The frontier (Table 3) is the paper's central result, because it is the only
-result that speaks to the question the protocol poses.
+The frontier (Table 3) is the paper's central result.
 At the primary tolerance of 0.10 percentage points, the certified subset in
 the development draw has a mean absolute error of
 {{study.frontier.0_10.mae}} percentage points, while a pair-null draw of
@@ -782,13 +781,19 @@ certified error at the primary tolerance. (b) Certified coverage across the ten 
 at the primary tolerance. Benchmark only; development draw
 throughout.](figures/figure_1.png)
 
-Two readings are possible. The favorable one: the rule is picking out pairs
-that are genuinely easier to measure, which a random selection would not.
-The skeptical one: the certified subset is small, and a small subset of a
-noisy population tends to have a smaller error even when the selection is
-random. The size-matched nulls address the second reading, and the certified
-set beats both by a wide margin — in this draw. Section 6.6 reports the same
-test across 23.
+A small subset of a noisy population has a smaller error even when chosen at
+random; the size-matched nulls address that, and the certified set beats both.
+A random subset is still a weak counterfactual. In an exploratory check
+outside the addendum, ranking by endpoint-interval width picks exactly the
+certified pairs ({{naive.dev.narrowest_interval.overlap}} % overlap; identical
+error in {{naive.narrowest_interval.equal}} of {{naive.draws}} draws): as a
+ranking, certification is the narrowest-interval rule, and the protocol adds a
+declared cut-off and a status for every pair. The quote-uncertainty ranking of
+Section 2.1, and a moneyness-then-maturity ranking, give
+{{naive.dev.quote_uncertainty.mae}} and {{naive.dev.atm_long_dated.mae}}
+percentage points against {{study.frontier.0_10.mae}}, and are worse in
+{{naive.quote_uncertainty.below}} and {{naive.atm_long_dated.below}} of
+{{naive.draws}} draws.
 
 ### 6.5 Replication across draws
 The seed sweep repeats the whole study on 23 declared replication seeds. The
