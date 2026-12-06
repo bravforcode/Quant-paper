@@ -147,7 +147,7 @@ def test_an_overlong_key_message_is_a_violation() -> None:
     rendered = _rendered()
     long_message = "- " + "x" * (MAX_KEY_MESSAGE_CHARS + 1)
     broken = rendered.replace(
-        "- Abstention selects a genuinely easier set, not merely a smaller one",
+        "- Certification beats random and first-order subsets of the same size",
         long_message,
     )
     assert any("key message" in violation for violation in check(broken).violations)

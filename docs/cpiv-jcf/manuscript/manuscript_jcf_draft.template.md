@@ -69,7 +69,7 @@ numerical validation
 ## Key messages
 
 - Coverage is zero on wide-quote and coarse-tick markets in all 23 draws
-- Abstention selects a genuinely easier set, not merely a smaller one
+- Certification beats random and first-order subsets of the same size
 - On the common set the protocol is identical to the raw midpoint
 - Certified error is below the day-block null in 23 of 23 replication draws (R1)
 

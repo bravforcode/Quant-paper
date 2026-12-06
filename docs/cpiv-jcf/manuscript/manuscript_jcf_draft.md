@@ -69,7 +69,7 @@ numerical validation
 ## Key messages
 
 - Coverage is zero on wide-quote and coarse-tick markets in all 23 draws
-- Abstention selects a genuinely easier set, not merely a smaller one
+- Certification beats random and first-order subsets of the same size
 - On the common set the protocol is identical to the raw midpoint
 - Certified error is below the day-block null in 23 of 23 replication draws (R1)
 
@@ -753,8 +753,7 @@ protocol declines to certify the pairs that would have been wrong by close
 to six tenths of a percentage point on average.
 
 ### 6.4 The selection frontier
-The frontier (Table 3) is the paper's central result, because it is the only
-result that speaks to the question the protocol poses.
+The frontier (Table 3) is the paper's central result.
 At the primary tolerance of 0.10 percentage points, the certified subset in
 the development draw has a mean absolute error of
 0.009 percentage points, while a pair-null draw of
@@ -782,13 +781,19 @@ certified error at the primary tolerance. (b) Certified coverage across the ten 
 at the primary tolerance. Benchmark only; development draw
 throughout.](figures/figure_1.png)
 
-Two readings are possible. The favorable one: the rule is picking out pairs
-that are genuinely easier to measure, which a random selection would not.
-The skeptical one: the certified subset is small, and a small subset of a
-noisy population tends to have a smaller error even when the selection is
-random. The size-matched nulls address the second reading, and the certified
-set beats both by a wide margin — in this draw. Section 6.6 reports the same
-test across 23.
+A small subset of a noisy population has a smaller error even when chosen at
+random; the size-matched nulls address that, and the certified set beats both.
+A random subset is still a weak counterfactual. In an exploratory check
+outside the addendum, ranking by endpoint-interval width picks exactly the
+certified pairs (100 % overlap; identical
+error in 23 of 23 draws): as a
+ranking, certification is the narrowest-interval rule, and the protocol adds a
+declared cut-off and a status for every pair. The quote-uncertainty ranking of
+Section 2.1, and a moneyness-then-maturity ranking, give
+0.013 and 0.020
+percentage points against 0.009, and are worse in
+23 and 23 of
+23 draws.
 
 ### 6.5 Replication across draws
 The seed sweep repeats the whole study on 23 declared replication seeds. The

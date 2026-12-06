@@ -42,8 +42,12 @@ believe all three are of interest to a computational readership:
    pair null drawn uniformly over the scored universe, and a day-block null
    that preserves within-day dependence — and report the conservative block
    null as primary. The certified subset beat the day-block null in all 23
-   replication draws, with block p below 0.05 in each. The method is general:
-   it applies to any selection rule, not only to CPIV.
+   replication draws, with block p below 0.05 in each. Section 6.4 also
+   compares it with simple rules of the same size: ranking by endpoint-interval
+   width selects exactly the certified pairs, so what the protocol adds is a
+   declared cut-off and a status for every pair rather than a better ordering,
+   while first-order and moneyness-based rankings do worse in all 23 draws. The
+   method is general: it applies to any selection rule, not only to CPIV.
 
 2. **A synthetic benchmark with a declared rule tally.** Six decision rules
    were declared in a design addendum, and all six are scored on the 23
@@ -86,5 +90,5 @@ I am happy to provide any further material the Journal requires.
 Sincerely,
 
 Phirawit Jitnarong
-[affiliation removed]
-[email removed]
+[affiliation]
+[email]
